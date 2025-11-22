@@ -7,17 +7,38 @@ If an item is unknown, user can enter a custom price.
 At the end, a summary "receipt" and estimated total are displayed.
 """
 def build_price_catalog():
-    """Return a basic price catalog for SmartCart. Items will be added later."""
-    price_catalog = {}
+    """Return a starter price catalog of common grocery items."""
+    price_catalog = {
+        "chicken breast": 6.49,
+        "ground beef": 5.99,
+        "salmon": 9.99,
+        "rice": 2.49,
+        "white rice": 2.49,
+        "shredded cheese": 3.99,
+        "mozzarella": 3.99,
+        "cream cheese": 2.49,
+        "tortillas": 2.99,
+        "bread": 2.49,
+        "bagels": 3.49,
+        "eggs": 3.29,
+        "milk": 3.19,
+        "salsa": 3.49,
+        "chips": 3.99,
+        "lime chips": 4.29,
+        "fritos": 3.99,
+        "brownie mix": 2.99,
+        "salad kit": 4.99,
+        "heavy cream": 4.29
+    }
     return price_catalog
 
 def main():
     print("Welcome to SmartCart – your grocery budget estimator.")
-    print("Enter your grocery items and quantities.")
+    print("More features will be added soon.")
 
-    # build an initial price catalog (will be filled in future commits)
+    # load the price catalog (added in this commit)
     price_catalog = build_price_catalog()
-    print(f"Price catalog loaded with {len(price_catalog)} items (more coming soon).")
-
+    print(f"Loaded {len(price_catalog)} grocery items into the price catalog.")
+    
 if __name__ == "__main__":
     main()
