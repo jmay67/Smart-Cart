@@ -32,13 +32,40 @@ def build_price_catalog():
     }
     return price_catalog
 
+def prompt_for_items():
+    """Ask the user to enter grocery items. Returns a list of item names."""
+    print("\nStart entering grocery items. Type 'done' when finished.\n")
+
+    items = []
+
+    while True:
+        item = input("Item name (or 'done' to stop): ").strip()
+
+        if item.lower() == "done":
+            break
+
+        if item == "":
+            print("Please enter a valid item name.")
+            continue
+
+        items.append(item)
+        print(f"Added: {item}")
+
+    return items
+
 def main():
     print("Welcome to SmartCart – your grocery budget estimator.")
-    print("More features will be added soon.")
+    print("Start entering items to build your grocery list.")
 
-    # load the price catalog (added in this commit)
+    # load price catalog
     price_catalog = build_price_catalog()
     print(f"Loaded {len(price_catalog)} grocery items into the price catalog.")
+
+    # collect grocery items
+    grocery_items = prompt_for_items()
+
+    print("\nYou entered the following items:")
+    print(grocery_items)
     
 if __name__ == "__main__":
     main()
