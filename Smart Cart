@@ -1,0 +1,15 @@
+"""
+SmartCart - simple grocery list and price estimator.
+
+User enters grocery items and quantities.
+Program looks up estimated prices from a built-in catalog.
+If an item is unknown, user can enter a custom price.
+At the end, a summary "receipt" and estimated total are displayed.
+"""
+
+def main():
+    print("Welcome to SmartCart – your grocery budget estimator.")
+    print("Enter your grocery items and quantities.")
+
+if __name__ == "__main__":
+    main()
