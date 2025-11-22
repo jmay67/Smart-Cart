@@ -77,6 +77,22 @@ def get_price_for_item(item_name, price_catalog):
     key = item_name.lower()
     return price_catalog.get(key, None)
 
+def calculate_total(grocery_items, price_catalog):
+    """Calculate the total estimated cost based on items and quantities."""
+    total = 0
+
+    for item in grocery_items:
+        name = item["name"].lower()
+        qty = item["qty"]
+        price = price_catalog.get(name)
+
+        if price is not None:
+            total += price * qty
+        else:
+            print(f"No price found for '{name}'. Skipping for now.")
+
+    return total
+
 def main():
     print("Welcome to SmartCart – your grocery budget estimator.")
     print("Start entering items to build your grocery list.")
@@ -89,7 +105,11 @@ def main():
     grocery_items = prompt_for_items()
 
     print("\nYou entered the following items:")
-    print(grocery_items)
+    for item in grocery_items:
+        print(f"{item['qty']} x {item['name']}")
+    total_cost = calculate_total(grocery_items, price_catalog)
+    print(f"\nEstimated Total Cost: ${total_cost:.2f}")
+    input("\nPress Enter to exit SmartCart...")
     
 if __name__ == "__main__":
     main()
