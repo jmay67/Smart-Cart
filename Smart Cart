@@ -6,10 +6,18 @@ Program looks up estimated prices from a built-in catalog.
 If an item is unknown, user can enter a custom price.
 At the end, a summary "receipt" and estimated total are displayed.
 """
+def build_price_catalog():
+    """Return a basic price catalog for SmartCart. Items will be added later."""
+    price_catalog = {}
+    return price_catalog
 
 def main():
     print("Welcome to SmartCart – your grocery budget estimator.")
     print("Enter your grocery items and quantities.")
+
+    # build an initial price catalog (will be filled in future commits)
+    price_catalog = build_price_catalog()
+    print(f"Price catalog loaded with {len(price_catalog)} items (more coming soon).")
 
 if __name__ == "__main__":
     main()
